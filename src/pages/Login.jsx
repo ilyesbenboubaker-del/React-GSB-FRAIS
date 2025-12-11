@@ -9,11 +9,18 @@ function Login() {
   const { loginUser } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const success = loginUser(login, password);
-    if (success) {
-      navigate('/dashboard');
+    try {
+      const result = await loginUser(login, password);
+      if (result && result.access_token) {
+        navigate('/dashboard');
+      } else {
+        alert("Échec de la connexion");
+      }
+    } catch (error) {
+      alert("Erreur lors de la connexion");
+      console.error(error);
     }
   };
 

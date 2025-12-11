@@ -16,10 +16,15 @@ function Navbar() {
       <div className="navbar-container">
         <div className="navbar-left">
           <Link to="/" className="navbar-link">Accueil</Link>
+
           {user && (
-            <Link to="/dashboard" className="navbar-link">Tableau de bord</Link>
+            <>
+              <Link to="/dashboard" className="navbar-link">Tableau de bord</Link>
+              <Link to="/frais/ajouter" className="navbar-link">Saisir une note de frais</Link>
+            </>
           )}
         </div>
+
         <div className="navbar-right">
           {user ? (
             <button
